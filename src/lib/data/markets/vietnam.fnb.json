@@ -1,0 +1,159 @@
+{
+  "market_id": "vn-fnb",
+  "country": "Vietnam",
+  "country_code": "VN",
+  "sector": "F&B",
+  "dataset_status": "illustrative_estimate",
+  "currency": "VND",
+  "last_updated": "2026-07-30",
+  "scoring_inputs": {
+    "regulatory_ease_score": 50,
+    "cost_index": 45,
+    "time_to_market_weeks": 20,
+    "format_culture_fit": { "cafe": 88, "quick_service": 75 },
+    "price_tier_reference": "mid",
+    "rent_premium_multiple": 1.3,
+    "estimated_min_capital": 2400000000,
+    "supply_chain_continuity": 62
+  },
+  "regulatory_checklist": [
+    {
+      "id": "vn-dpi-01",
+      "agency": "DPI (Dept. of Planning & Investment)",
+      "requirement": "Investment Registration Certificate (IRC)",
+      "description": "Illustrative estimate: foreign-invested F&B businesses typically require an IRC before company formation.",
+      "category": "incorporation",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "vn-dpi-02",
+      "agency": "DPI (Dept. of Planning & Investment)",
+      "requirement": "Enterprise Registration Certificate (ERC)",
+      "description": "Illustrative estimate: company registration certificate issued after IRC approval, analogous to ACRA incorporation in Singapore.",
+      "category": "incorporation",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "vn-food-safety-01",
+      "agency": "Ministry of Health / Local Food Safety Authority",
+      "requirement": "Food safety certification",
+      "description": "Illustrative estimate: food safety certificate and premises hygiene inspection required before operating.",
+      "category": "licensing",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "vn-committee-01",
+      "agency": "Local People's Committee",
+      "requirement": "Premises-use & fire safety approval",
+      "description": "Illustrative estimate: local authority sign-off on premises use classification plus fire-safety inspection.",
+      "category": "planning",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "vn-customs-01",
+      "agency": "Vietnam Customs",
+      "requirement": "Import registration + per-shipment duties",
+      "description": "Illustrative estimate: importer registration and per-shipment duty/VAT assessment for imported ingredients or equipment.",
+      "category": "customs",
+      "is_mandatory": false,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "vn-tax-01",
+      "agency": "General Department of Taxation",
+      "requirement": "VAT registration",
+      "description": "Illustrative estimate: VAT registration required at company formation regardless of revenue scale for foreign-invested entities.",
+      "category": "tax",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "vn-labour-01",
+      "agency": "Dept. of Labour, Invalids & Social Affairs",
+      "requirement": "Foreign worker work permits",
+      "description": "Illustrative estimate: individual work permit approval required per foreign hire, with local-hire justification.",
+      "category": "labor",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    }
+  ],
+  "financial_facts": [
+    {
+      "id": "vn-fin-irc-timeline",
+      "label": "Estimated IRC + ERC approval timeline (illustrative)",
+      "value": 8,
+      "unit": "weeks",
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "vn-fin-vat-rate",
+      "label": "Standard VAT rate (illustrative)",
+      "value": 10,
+      "unit": "%",
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "vn-fin-rent",
+      "label": "Estimated retail rent premium vs. Malaysia home-market outlet (illustrative)",
+      "value": 1.3,
+      "unit": "x multiple",
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    }
+  ],
+  "cultural_notes": [
+    {
+      "note": "Illustrative estimate: strong existing café culture in major urban centers (e.g. Hanoi, Ho Chi Minh City) with high receptiveness to foreign café concepts.",
+      "metadata": {
+        "source_url": "illustrative:not-yet-verified",
+        "date_retrieved": "2026-07-30",
+        "date_last_verified": "2026-07-30",
+        "confidence_level": "illustrative_estimate",
+        "expiry_flag": true
+      }
+    }
+  ]
+}

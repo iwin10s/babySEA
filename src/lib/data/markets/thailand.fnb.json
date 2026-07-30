@@ -1,0 +1,159 @@
+{
+  "market_id": "th-fnb",
+  "country": "Thailand",
+  "country_code": "TH",
+  "sector": "F&B",
+  "dataset_status": "illustrative_estimate",
+  "currency": "THB",
+  "last_updated": "2026-07-30",
+  "scoring_inputs": {
+    "regulatory_ease_score": 55,
+    "cost_index": 55,
+    "time_to_market_weeks": 16,
+    "format_culture_fit": { "cafe": 80, "quick_service": 82 },
+    "price_tier_reference": "mid",
+    "rent_premium_multiple": 1.6,
+    "estimated_min_capital": 3800000,
+    "supply_chain_continuity": 70
+  },
+  "regulatory_checklist": [
+    {
+      "id": "th-dbd-01",
+      "agency": "DBD (Dept. of Business Development)",
+      "requirement": "Company registration",
+      "description": "Illustrative estimate: standard limited company registration; foreign-majority F&B ownership typically requires a Foreign Business License review.",
+      "category": "incorporation",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "th-fba-01",
+      "agency": "Ministry of Commerce",
+      "requirement": "Foreign Business License (FBA)",
+      "description": "Illustrative estimate: required if foreign equity exceeds the threshold under the Foreign Business Act; F&B service is a restricted category.",
+      "category": "incorporation",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "th-fda-01",
+      "agency": "Thai FDA",
+      "requirement": "Food business / food premises licensing",
+      "description": "Illustrative estimate: food premises license plus food handler hygiene requirements, broadly analogous to SFA's Food Shop Licence in Singapore.",
+      "category": "licensing",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "th-municipal-01",
+      "agency": "Local Municipal Office (Tesabaan)",
+      "requirement": "Building/signage & sanitation permit",
+      "description": "Illustrative estimate: local premises-use and signage approval, plus sanitation inspection sign-off.",
+      "category": "planning",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "th-customs-01",
+      "agency": "Thai Customs",
+      "requirement": "Import registration + per-shipment duties",
+      "description": "Illustrative estimate: importer registration and per-shipment duty/VAT assessment for imported ingredients or equipment.",
+      "category": "customs",
+      "is_mandatory": false,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "th-revenue-01",
+      "agency": "Revenue Department",
+      "requirement": "VAT registration",
+      "description": "Illustrative estimate: VAT registration mandatory above an annual revenue threshold.",
+      "category": "tax",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "th-labour-01",
+      "agency": "Ministry of Labour",
+      "requirement": "Foreign worker quota / work permits",
+      "description": "Illustrative estimate: Thai-to-foreign staffing ratio requirement, plus individual work permit approval per foreign hire.",
+      "category": "labor",
+      "is_mandatory": true,
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    }
+  ],
+  "financial_facts": [
+    {
+      "id": "th-fin-vat",
+      "label": "VAT registration threshold (illustrative)",
+      "value": 1800000,
+      "unit": "THB annual revenue",
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "th-fin-foreign-equity",
+      "label": "Foreign Business License equity trigger (illustrative)",
+      "value": 49,
+      "unit": "% foreign equity",
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    },
+    {
+      "id": "th-fin-rent",
+      "label": "Estimated retail rent premium vs. Malaysia home-market outlet (illustrative)",
+      "value": 1.6,
+      "unit": "x multiple",
+      "source_url": "illustrative:not-yet-verified",
+      "date_retrieved": "2026-07-30",
+      "date_last_verified": "2026-07-30",
+      "confidence_level": "illustrative_estimate",
+      "expiry_flag": true
+    }
+  ],
+  "cultural_notes": [
+    {
+      "note": "Illustrative estimate: quick-service and casual café formats both have strong existing local demand in urban centers such as Bangkok.",
+      "metadata": {
+        "source_url": "illustrative:not-yet-verified",
+        "date_retrieved": "2026-07-30",
+        "date_last_verified": "2026-07-30",
+        "confidence_level": "illustrative_estimate",
+        "expiry_flag": true
+      }
+    }
+  ]
+}
