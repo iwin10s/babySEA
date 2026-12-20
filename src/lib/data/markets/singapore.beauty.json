@@ -1,0 +1,209 @@
+{
+  "market_id": "sg-beauty",
+  "country": "Singapore",
+  "country_code": "SG",
+  "sector": "Beauty & Personal Care",
+  "dataset_status": "verified",
+  "currency": "SGD",
+  "last_updated": "2026-07-31",
+  "scoring_inputs": {
+    "regulatory_ease_score": 65,
+    "cost_index": 80,
+    "time_to_market_weeks": 14,
+    "format_culture_fit": {
+      "standalone_store": 85,
+      "spa_treatment_counter": 80,
+      "franchise_kiosk": 75,
+      "ecommerce_pickup": 70
+    },
+    "price_tier_reference": "premium",
+    "rent_premium_multiple": 4.2,
+    "estimated_min_capital": 120000,
+    "supply_chain_continuity": 90
+  },
+  "regulatory_checklist": [
+    {
+      "id": "sg-acra-01",
+      "agency": "ACRA",
+      "requirement": "Company incorporation + local resident director",
+      "description": "Incorporate via ACRA BizFile+; must appoint at least one Singapore-resident director; select the correct SSIC code for beauty & personal care (e.g. beauty treatment or hairdressing services).",
+      "category": "incorporation",
+      "is_mandatory": true,
+      "source_url": "https://www.acra.gov.sg",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": true
+    },
+    {
+      "id": "sg-ura-01",
+      "agency": "URA / HDB",
+      "requirement": "Change of Use approval",
+      "description": "Required before operating a retail store, spa counter, or salon if the premises' current use classification does not already permit the business.",
+      "category": "planning",
+      "is_mandatory": true,
+      "source_url": "https://www.ura.gov.sg",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": false
+    },
+    {
+      "id": "sg-hsa-01",
+      "agency": "HSA",
+      "requirement": "Cosmetic Product Notification (PRISM)",
+      "description": "Any person introducing a cosmetic product into the Singapore market must notify HSA via the PRISM online system before supply or sale. Applies to any own-brand or newly-imported cosmetic product line; each notification is valid for one year and must be renewed annually.",
+      "category": "licensing",
+      "is_mandatory": true,
+      "source_url": "https://www.hsa.gov.sg/cosmetic-products/notification/submit",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": true
+    },
+    {
+      "id": "sg-spf-me-01",
+      "agency": "SPF (Singapore Police Force)",
+      "requirement": "Massage Establishment Licence",
+      "description": "Required under the Massage Establishments Act 2017 if the business provides massage/spa treatment services, unless the outlet qualifies as an exempted low-risk category. Note: SPF is tightening this regime in H2 2026, removing the exemption for open-concept establishments and introducing a new licensed Category 3 — pure retail (no massage/spa treatments) is not affected.",
+      "category": "licensing",
+      "is_mandatory": false,
+      "source_url": "https://www.police.gov.sg/Business-E-Services/Apply-for-Massage-Establishment-Licence",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": true
+    },
+    {
+      "id": "sg-iras-01",
+      "agency": "IRAS",
+      "requirement": "GST registration + stamp duty on tenancy",
+      "description": "GST registration mandatory above S$1,000,000 annual taxable turnover (retrospective or prospective test); GST rate is 9%. Stamp duty applies on the tenancy agreement.",
+      "category": "tax",
+      "is_mandatory": true,
+      "source_url": "https://www.iras.gov.sg",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": true
+    },
+    {
+      "id": "sg-mom-01",
+      "agency": "MOM",
+      "requirement": "Foreign worker quota (Dependency Ratio Ceiling)",
+      "description": "35% Dependency Ratio Ceiling for the Services sector — the maximum share of foreign Work Permit/S Pass holders in total headcount.",
+      "category": "labor",
+      "is_mandatory": true,
+      "source_url": "https://www.mom.gov.sg",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": true
+    },
+    {
+      "id": "sg-scdf-01",
+      "agency": "SCDF",
+      "requirement": "Fire Safety Certificate",
+      "description": "Commercial premises with public foot traffic (retail store, spa, salon) require SCDF fire safety compliance sign-off before operating.",
+      "category": "safety",
+      "is_mandatory": true,
+      "source_url": "https://www.scdf.gov.sg",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": false
+    },
+    {
+      "id": "sg-optional-01",
+      "agency": "MOH / Enterprise SG",
+      "requirement": "Medical-aesthetic procedure oversight, MRA/PSG grants",
+      "description": "Optional/strategic: treatments beyond standard beauty/spa services (e.g. laser, injectables) may fall under MOH's Healthcare Services Act and require a registered practitioner; MRA/PSG productivity grants are available via Enterprise Singapore.",
+      "category": "optional_strategic",
+      "is_mandatory": false,
+      "source_url": "https://www.enterprisesg.gov.sg",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": false
+    }
+  ],
+  "financial_facts": [
+    {
+      "id": "sg-fin-gst",
+      "label": "GST registration threshold",
+      "value": 1000000,
+      "unit": "SGD annual taxable turnover",
+      "source_url": "https://www.iras.gov.sg",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": true
+    },
+    {
+      "id": "sg-fin-drc",
+      "label": "MOM Dependency Ratio Ceiling — Services sector",
+      "value": 35,
+      "unit": "%",
+      "source_url": "https://www.mom.gov.sg",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": true
+    },
+    {
+      "id": "sg-fin-hsa-validity",
+      "label": "HSA cosmetic product notification validity",
+      "value": 1,
+      "unit": "year, then annual re-notification required",
+      "source_url": "https://www.hsa.gov.sg/cosmetic-products/notification/submit",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": true
+    },
+    {
+      "id": "sg-fin-me-penalty",
+      "label": "Penalty for operating a massage establishment without a licence",
+      "value": 10000,
+      "unit": "SGD fine and/or up to 2 years imprisonment",
+      "source_url": "https://sso.agc.gov.sg/Act/MEA2017",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "official",
+      "expiry_flag": false
+    },
+    {
+      "id": "sg-fin-rent",
+      "label": "Estimated retail rent premium vs. Malaysia home-market outlet",
+      "value": 4.2,
+      "unit": "x multiple (derived estimate, not an official statistic)",
+      "source_url": "https://www.cushmanwakefield.com/en/singapore/insights/singapore-marketbeat/retail-marketbeat-report",
+      "date_retrieved": "2026-07-31",
+      "date_last_verified": "2026-07-31",
+      "confidence_level": "secondary",
+      "expiry_flag": true
+    }
+  ],
+  "cultural_notes": [
+    {
+      "note": "Singapore's beauty & personal care market skews toward premium/mid-premium positioning, with strong mall-based retail culture and high consumer trust in HSA-notified products.",
+      "metadata": {
+        "source_url": "https://www.cushmanwakefield.com/en/singapore/insights/singapore-marketbeat/retail-marketbeat-report",
+        "date_retrieved": "2026-07-31",
+        "date_last_verified": "2026-07-31",
+        "confidence_level": "secondary",
+        "expiry_flag": false
+      }
+    },
+    {
+      "note": "An existing Malaysia-sourced product supply chain generally remains viable given geographic proximity, subject to per-product HSA cosmetic notification compliance.",
+      "metadata": {
+        "source_url": "https://www.hsa.gov.sg/cosmetic-products/notification/submit",
+        "date_retrieved": "2026-07-31",
+        "date_last_verified": "2026-07-31",
+        "confidence_level": "official",
+        "expiry_flag": false
+      }
+    }
+  ]
+}

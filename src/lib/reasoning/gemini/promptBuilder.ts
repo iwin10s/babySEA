@@ -1,7 +1,7 @@
 import type { VerdictInput } from "../types";
 
 export function buildVerdictPrompt(input: VerdictInput): string {
-  const { businessProfile, market, deterministicScore, scoreBreakdown } = input;
+  const { businessProfile, market, deterministicScore, scoreBreakdown, personalizationNotes } = input;
 
   return `You are a market-entry reasoning assistant for BabySEA, a decision-support tool for ASEAN SME founders.
 
@@ -17,8 +17,9 @@ ${
 BUSINESS PROFILE:
 - sector: ${businessProfile.sector}
 - home market: ${businessProfile.home_market}
-- format: ${businessProfile.format}
-- price tier: ${businessProfile.price_tier}
+- service format: ${businessProfile.service_format}
+- product/service category: ${businessProfile.product_category}
+- price positioning: ${businessProfile.price_positioning}
 - capital available (SGD-equivalent): ${businessProfile.capital_available_sgd}
 - stated priority: ${businessProfile.priority}
 
@@ -39,7 +40,11 @@ market scoring reference (for context only, do not restate as a new fact):
 DETERMINISTIC SCORE (already computed by a separate scoring engine — do NOT change this number, only explain it):
 - score: ${deterministicScore}
 - breakdown: format_fit=${scoreBreakdown.format_fit}, price_fit=${scoreBreakdown.price_fit}, cost_margin=${scoreBreakdown.cost_margin}, supply_chain=${scoreBreakdown.supply_chain}
-
+${
+  personalizationNotes && personalizationNotes.length > 0
+    ? `\nFOUNDER HISTORY ON BABYSEA (retrieved from this founder's own past use — use to personalize tone/emphasis only, never as a new regulatory fact):\n${personalizationNotes.map((n) => `- ${n}`).join("\n")}\n`
+    : ""
+}
 Return ONLY valid JSON matching this shape. No markdown fences. No prose outside the JSON.
 {
   "score": number (must equal ${deterministicScore}),

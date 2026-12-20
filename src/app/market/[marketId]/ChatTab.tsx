@@ -8,15 +8,17 @@ import { Card } from "@/components/ui/Card";
 import { VerdictResultCard } from "@/components/market/VerdictResultCard";
 
 const FORMAT_OPTIONS = [
-  { value: "cafe", label: "Café" },
-  { value: "quick_service", label: "Quick-service" },
+  { value: "standalone_store", label: "Standalone store" },
+  { value: "spa_treatment_counter", label: "Spa / treatment counter" },
+  { value: "franchise_kiosk", label: "Franchise kiosk" },
+  { value: "ecommerce_pickup", label: "E-commerce + pickup" },
 ] as const;
 
 const PRICE_TIER_OPTIONS = [
-  { value: "value", label: "Value" },
+  { value: "value", label: "Mass-market" },
   { value: "mid", label: "Mid-market" },
   { value: "premium", label: "Premium" },
-  { value: "specialty", label: "Specialty" },
+  { value: "specialty", label: "Luxury / prestige" },
 ] as const;
 
 const PRIORITY_OPTIONS = [
@@ -119,11 +121,11 @@ export function ChatTab({ market, businessProfile }: { market: MarketDataset; bu
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-ink-muted">Format</label>
+            <label className="mb-1 block text-xs font-medium text-ink-muted">Service format</label>
             <select
               className={selectClass}
-              value={scenario.format}
-              onChange={(e) => updateScenario("format", e.target.value as BusinessProfile["format"])}
+              value={scenario.service_format}
+              onChange={(e) => updateScenario("service_format", e.target.value as BusinessProfile["service_format"])}
             >
               {FORMAT_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>
@@ -133,11 +135,11 @@ export function ChatTab({ market, businessProfile }: { market: MarketDataset; bu
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-ink-muted">Price tier</label>
+            <label className="mb-1 block text-xs font-medium text-ink-muted">Price positioning</label>
             <select
               className={selectClass}
-              value={scenario.price_tier}
-              onChange={(e) => updateScenario("price_tier", e.target.value as BusinessProfile["price_tier"])}
+              value={scenario.price_positioning}
+              onChange={(e) => updateScenario("price_positioning", e.target.value as BusinessProfile["price_positioning"])}
             >
               {PRICE_TIER_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>

@@ -32,7 +32,7 @@ export default function ComparePage() {
   }, [hydrated, router]);
 
   if (!hydrated) return <LoadingPlaceholder />;
-  if (!profile || profile.sector !== "fnb") return null;
+  if (!profile || profile.sector !== "beauty_personal_care") return null;
 
   const markets = getAllMarketDatasets();
   const rankings = rankMarkets(profile, markets);

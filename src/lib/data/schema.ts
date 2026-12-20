@@ -1,8 +1,8 @@
 export type ConfidenceLevel = "official" | "secondary" | "anecdotal" | "illustrative_estimate";
 
 export interface FactMetadata {
-  /** Real gov URL for verified facts; "internal:babySEA.md#section-3" for worked-example-only
-   * figures; "illustrative:not-yet-verified" for illustrative markets. */
+  /** Real source URL (gov agency site, or a cited market report for non-regulatory
+   * estimates) for verified facts; "illustrative:not-yet-verified" for illustrative markets. */
   source_url: string;
   date_retrieved: string;
   date_last_verified: string;
@@ -42,14 +42,14 @@ export interface CulturalNote {
   metadata: FactMetadata;
 }
 
-export type BusinessFormat = "cafe" | "quick_service";
-export type PriceTier = "value" | "mid" | "premium" | "specialty";
+export type ServiceFormat = "standalone_store" | "spa_treatment_counter" | "franchise_kiosk" | "ecommerce_pickup";
+export type PricePositioning = "value" | "mid" | "premium" | "specialty";
 
 export interface MarketDataset {
-  market_id: "sg-fnb" | "th-fnb" | "vn-fnb";
+  market_id: "sg-beauty" | "th-beauty" | "vn-beauty";
   country: string;
   country_code: "SG" | "TH" | "VN";
-  sector: "F&B";
+  sector: "Beauty & Personal Care";
   /** Single field the UI and the LLM prompt both key off to render/announce disclaimers. */
   dataset_status: "verified" | "illustrative_estimate";
   currency: string;
@@ -59,9 +59,9 @@ export interface MarketDataset {
     regulatory_ease_score: number; // 0-100, higher = simpler/faster process
     cost_index: number; // 0-100, higher = more expensive relative entry cost
     time_to_market_weeks: number;
-    format_culture_fit: Record<BusinessFormat, number>;
-    price_tier_reference: PriceTier; // dominant tier the market expects for F&B
-    rent_premium_multiple: number; // e.g. 3.5 for SG per the spec's worked example
+    format_culture_fit: Record<ServiceFormat, number>;
+    price_tier_reference: PricePositioning; // dominant price positioning this market expects
+    rent_premium_multiple: number; // retail rent vs. home-market outlet, same footprint
     estimated_min_capital: number; // in the market's local currency, used for Capital Fit scoring
     /** 0-100 scoring parameter: how viable an existing (e.g. Malaysia-sourced) supply chain
      * remains given this market's geographic/customs profile. Not a cited fact — a scoring input. */

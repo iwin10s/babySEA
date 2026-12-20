@@ -21,8 +21,9 @@ ${
 BUSINESS PROFILE (current scenario — may have been adjusted by the founder from their original wizard answers):
 - sector: ${businessProfile.sector}
 - home market: ${businessProfile.home_market}
-- format: ${businessProfile.format}
-- price tier: ${businessProfile.price_tier}
+- service format: ${businessProfile.service_format}
+- product/service category: ${businessProfile.product_category}
+- price positioning: ${businessProfile.price_positioning}
 - capital available (SGD-equivalent): ${businessProfile.capital_available_sgd}
 - stated priority: ${businessProfile.priority}
 
@@ -44,5 +45,5 @@ scoring reference (context only, not a new fact to cite as regulation):
 CONVERSATION SO FAR:
 ${history}
 
-Reply as "BabySEA" to the founder's most recent message. Keep it conversational, plain-language, and concise (a short paragraph or a few bullet points). Do not return JSON — reply in plain text only. If the founder proposes a different price tier, format, capital, or priority, engage with the trade-off using the facts above, but note that they should use the "Adjust scenario" controls to actually recalculate their Survival Verdict score.`;
+Reply as "BabySEA" to the founder's most recent message. Keep it conversational, plain-language, and concise (a short paragraph or a few bullet points). Do not return JSON — reply in plain text only. If the founder proposes a different price positioning, service format, capital, or priority, engage with the trade-off using the facts above, but note that they should use the "Adjust scenario" controls to actually recalculate their Survival Verdict score.`;
 }

@@ -6,22 +6,24 @@ export function toBusinessProfile(state: WizardState): BusinessProfile | null {
     state.sector === null ||
     state.monthly_revenue_sgd === null ||
     state.capital_available_sgd === null ||
-    state.price_tier === null ||
+    state.price_positioning === null ||
     state.priority === null
   ) {
     return null;
   }
-  // format is only collected in the wizard when sector === "fnb" (this prototype's only
-  // modeled sector) — for other sectors it's never asked, so don't require it here.
-  if (state.sector === "fnb" && state.format === null) {
+  // service_format/product_category are only collected in the wizard when
+  // sector === "beauty_personal_care" (this prototype's only modeled sector) — for other
+  // sectors they're never asked, so don't require them here.
+  if (state.sector === "beauty_personal_care" && (state.service_format === null || state.product_category === null)) {
     return null;
   }
 
   return {
     sector: state.sector,
     home_market: state.home_market,
-    format: state.format ?? "cafe",
-    price_tier: state.price_tier,
+    service_format: state.service_format ?? "standalone_store",
+    product_category: state.product_category ?? "skincare",
+    price_positioning: state.price_positioning,
     capital_available_sgd: state.capital_available_sgd,
     monthly_revenue_sgd: state.monthly_revenue_sgd,
     priority: state.priority,

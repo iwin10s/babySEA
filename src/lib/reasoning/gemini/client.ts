@@ -1,5 +1,6 @@
 import { GoogleGenAI, type GenerateContentConfig } from "@google/genai";
 import { GEMINI_RESPONSE_SCHEMA } from "./responseSchema";
+import { ONBOARDING_GEMINI_RESPONSE_SCHEMA } from "./onboardingResponseSchema";
 
 // "-latest" alias rather than a pinned version: pinned Gemini model IDs get hard-deprecated
 // for new API keys over time (e.g. gemini-2.5-flash started 404ing as of mid-2026).
@@ -56,4 +57,16 @@ export async function callGemini(prompt: string): Promise<string> {
  */
 export async function callGeminiText(prompt: string): Promise<string> {
   return generate(prompt, { temperature: 0.4 });
+}
+
+/**
+ * Calls Gemini with controlled JSON generation for a single onboarding-chat turn (next
+ * question + extracted field updates). Same failure semantics as callGemini.
+ */
+export async function callGeminiOnboarding(prompt: string): Promise<string> {
+  return generate(prompt, {
+    responseMimeType: "application/json",
+    responseSchema: ONBOARDING_GEMINI_RESPONSE_SCHEMA,
+    temperature: 0.4,
+  });
 }

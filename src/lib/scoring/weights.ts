@@ -4,8 +4,8 @@ import type { Priority } from "./types";
  * Market Matching weights — ranks SG/TH/VN for a business profile.
  * Capital Fit and Priority Alignment are weighted highest (0.20 each) since they're
  * what the founder directly controls/cares about; Sector Fit is capped lower (0.15)
- * since this prototype only models F&B (near-binary); cost/regulation/timeline share
- * the remainder evenly since none structurally dominates the others.
+ * since this prototype only models beauty & personal care (near-binary); cost/regulation/
+ * timeline share the remainder evenly since none structurally dominates the others.
  */
 export const MARKET_MATCH_WEIGHTS = {
   sectorFit: 0.15,
@@ -18,10 +18,9 @@ export const MARKET_MATCH_WEIGHTS = {
 
 /**
  * Survival Verdict weights — scores the SME's actual business model against ONE market.
- * Regulatory ease is deliberately excluded here: the spec's own worked-example reasoning
- * (café format fits / price under-positioned / rent compresses margin) never cites
- * regulatory complexity, only format, supply chain, price, and rent/margin — so this
- * keeps the two engines' scores conceptually distinct.
+ * Regulatory ease is deliberately excluded here: it belongs to Market Matching, not the
+ * scenario test, which should turn only on format fit, price positioning, cost/margin, and
+ * supply chain — keeping the two engines' scores conceptually distinct.
  */
 export const SURVIVAL_SCORE_WEIGHTS = {
   formatCultureFit: 0.3,
@@ -43,10 +42,10 @@ export const FX_TO_SGD: Record<string, number> = {
 
 /** Per-market strength for each stated founder priority (0-100). */
 export const PRIORITY_ALIGNMENT_TABLE: Record<Priority, Record<string, number>> = {
-  fastest_time_to_market: { "sg-fnb": 60, "th-fnb": 40, "vn-fnb": 30 },
-  lowest_cost: { "sg-fnb": 22, "th-fnb": 45, "vn-fnb": 55 },
-  largest_market: { "sg-fnb": 40, "th-fnb": 85, "vn-fnb": 90 },
-  easiest_regulation: { "sg-fnb": 72, "th-fnb": 55, "vn-fnb": 50 },
+  fastest_time_to_market: { "sg-beauty": 58, "th-beauty": 40, "vn-beauty": 32 },
+  lowest_cost: { "sg-beauty": 20, "th-beauty": 48, "vn-beauty": 58 },
+  largest_market: { "sg-beauty": 42, "th-beauty": 82, "vn-beauty": 88 },
+  easiest_regulation: { "sg-beauty": 68, "th-beauty": 52, "vn-beauty": 48 },
 };
 
 export const PRICE_TIER_ORDER = ["value", "mid", "premium", "specialty"] as const;

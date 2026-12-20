@@ -1,14 +1,19 @@
-import type { BusinessFormat, PriceTier } from "@/lib/data/schema";
+import type { ServiceFormat, PricePositioning } from "@/lib/data/schema";
 
 export type Priority = "fastest_time_to_market" | "lowest_cost" | "largest_market" | "easiest_regulation";
 
-export type Sector = "fnb" | "other";
+export type Sector = "beauty_personal_care" | "other";
+
+/** What the business sells — distinct from `service_format` (how it sells it). Descriptive
+ * only for this MVP: captured and persisted, not yet a scoring input. */
+export type ProductCategory = "skincare" | "haircare" | "cosmetics_makeup" | "spa_wellness_services";
 
 export interface BusinessProfile {
   sector: Sector;
   home_market: string;
-  format: BusinessFormat;
-  price_tier: PriceTier;
+  service_format: ServiceFormat;
+  product_category: ProductCategory;
+  price_positioning: PricePositioning;
   /** Founder-declared, expressed as an SGD-equivalent figure so it can be compared across
    * markets with different local currencies without presenting a "fact" to the user. */
   capital_available_sgd: number;

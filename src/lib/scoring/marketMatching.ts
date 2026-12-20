@@ -7,7 +7,7 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 function sectorFitScore(profile: BusinessProfile, market: MarketDataset): number {
-  if (profile.sector === "fnb" && market.sector === "F&B") return 100;
+  if (profile.sector === "beauty_personal_care" && market.sector === "Beauty & Personal Care") return 100;
   return 10; // not modeled in this prototype
 }
 

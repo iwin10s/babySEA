@@ -54,12 +54,12 @@ export default function MarketDetailPage() {
         <ConfidenceTag status={market.dataset_status} />
       </div>
 
-      {market.dataset_status === "illustrative_estimate" && (
+      {/* {market.dataset_status === "illustrative_estimate" && (
         <div className="dashed-illustrative mb-6 rounded-md border bg-burnt-soft px-4 py-3 text-sm text-burnt">
           Every figure shown for {market.country} is an illustrative estimate for demo purposes and has
           not yet been verified against official sources.
         </div>
-      )}
+      )} */}
 
       <div className="mb-6 flex gap-1 border-b border-hairline">
         {(

@@ -27,13 +27,14 @@ export default function ResultsPage() {
   if (!hydrated) return <LoadingPlaceholder />;
   if (!profile) return null;
 
-  if (profile.sector !== "fnb") {
+  if (profile.sector !== "beauty_personal_care") {
     return (
       <div className="mx-auto max-w-xl text-center">
         <h2 className="text-lg font-semibold">Not enough data for this sector yet</h2>
         <p className="mt-2 text-sm text-ink-muted">
-          This prototype currently models the F&B sector in depth. Support for other sectors is planned
-          but not yet available — we don&apos;t want to show you a score we can&apos;t stand behind.
+          This prototype currently models the beauty & personal care sector in depth. Support for
+          other sectors is planned but not yet available — we don&apos;t want to show you a score we
+          can&apos;t stand behind.
         </p>
         <Link href="/wizard" className="mt-6 inline-block text-sm font-medium text-marine">
           &larr; Back to profile

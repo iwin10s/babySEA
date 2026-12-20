@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useProfileStore } from "@/lib/state/profileStore";
 import { Card } from "@/components/ui/Card";
@@ -38,6 +39,12 @@ export default function WizardPage() {
             className={`h-1 flex-1 rounded-full ${i <= stepIndex ? "bg-marine" : "bg-hairline"}`}
           />
         ))}
+      </div>
+
+      <div className="mb-4 text-right">
+        <Link href="/onboarding" className="text-sm font-medium text-marine underline underline-offset-2">
+          Prefer a conversation? Try the AI onboarding chat &rarr;
+        </Link>
       </div>
 
       <Card className="p-8">

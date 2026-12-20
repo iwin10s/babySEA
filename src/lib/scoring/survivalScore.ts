@@ -1,4 +1,4 @@
-import type { MarketDataset, PriceTier } from "@/lib/data/schema";
+import type { MarketDataset, PricePositioning } from "@/lib/data/schema";
 import { FX_TO_SGD, PRICE_TIER_ORDER, SURVIVAL_SCORE_WEIGHTS } from "./weights";
 import type { BusinessProfile, SurvivalScoreBreakdown } from "./types";
 
@@ -6,16 +6,16 @@ function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
-function priceTierIndex(tier: PriceTier): number {
+function priceTierIndex(tier: PricePositioning): number {
   return PRICE_TIER_ORDER.indexOf(tier);
 }
 
 /** Positive diff = business is under-positioned relative to the market's expected tier. */
-export function priceTierDiff(businessTier: PriceTier, marketTier: PriceTier): number {
+export function priceTierDiff(businessTier: PricePositioning, marketTier: PricePositioning): number {
   return priceTierIndex(marketTier) - priceTierIndex(businessTier);
 }
 
-function pricePositioningFit(businessTier: PriceTier, marketTier: PriceTier): number {
+function pricePositioningFit(businessTier: PricePositioning, marketTier: PricePositioning): number {
   const diff = priceTierDiff(businessTier, marketTier);
   if (diff <= 0) return 92; // at or above the market's expected tier
   if (diff === 1) return 50; // one tier under
@@ -40,9 +40,9 @@ function costMarginAdequacy(
 }
 
 export function scoreSurvival(profile: BusinessProfile, market: MarketDataset): SurvivalScoreBreakdown {
-  const format_fit = market.scoring_inputs.format_culture_fit[profile.format] ?? 50;
-  const priceDiff = priceTierDiff(profile.price_tier, market.scoring_inputs.price_tier_reference);
-  const price_fit = pricePositioningFit(profile.price_tier, market.scoring_inputs.price_tier_reference);
+  const format_fit = market.scoring_inputs.format_culture_fit[profile.service_format] ?? 50;
+  const priceDiff = priceTierDiff(profile.price_positioning, market.scoring_inputs.price_tier_reference);
+  const price_fit = pricePositioningFit(profile.price_positioning, market.scoring_inputs.price_tier_reference);
   const cost_margin = costMarginAdequacy(
     market.scoring_inputs.rent_premium_multiple,
     priceDiff,

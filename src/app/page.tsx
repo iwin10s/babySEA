@@ -51,8 +51,9 @@ export default function LandingPage() {
       </div>
 
       <p className="mt-10 text-xs text-ink-muted">
-        Singapore F&B data in this prototype is drawn from verified spec facts. Other markets show
-        illustrative estimates, clearly labeled, never presented as verified fact.
+        Singapore beauty & personal care data in this prototype is drawn from verified regulatory
+        sources. Other markets show illustrative estimates, clearly labeled, never presented as
+        verified fact.
       </p>
     </div>
   );

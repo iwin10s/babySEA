@@ -1,12 +1,12 @@
 import type { MarketDataset } from "./schema";
-import singaporeFnb from "./markets/singapore.fnb.json";
-import thailandFnb from "./markets/thailand.fnb.json";
-import vietnamFnb from "./markets/vietnam.fnb.json";
+import singaporeBeauty from "./markets/singapore.beauty.json";
+import thailandBeauty from "./markets/thailand.beauty.json";
+import vietnamBeauty from "./markets/vietnam.beauty.json";
 
 const DATASETS: Record<string, MarketDataset> = {
-  "sg-fnb": singaporeFnb as MarketDataset,
-  "th-fnb": thailandFnb as MarketDataset,
-  "vn-fnb": vietnamFnb as MarketDataset,
+  "sg-beauty": singaporeBeauty as MarketDataset,
+  "th-beauty": thailandBeauty as MarketDataset,
+  "vn-beauty": vietnamBeauty as MarketDataset,
 };
 
 export const ALL_MARKET_IDS = Object.keys(DATASETS) as Array<keyof typeof DATASETS>;

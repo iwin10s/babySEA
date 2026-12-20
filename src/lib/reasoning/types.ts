@@ -6,6 +6,9 @@ export interface VerdictInput {
   market: MarketDataset;
   deterministicScore: number;
   scoreBreakdown: SurvivalScoreBreakdown;
+  /** Retrieved facts about this specific founder's own history on the platform (RAG, not
+   * fine-tuning) — grows richer the more they use BabySEA. Optional: empty for first-time use. */
+  personalizationNotes?: string[];
 }
 
 export interface VerdictOutput {
@@ -30,6 +33,9 @@ export interface ChatInput {
   market: MarketDataset;
   /** Full history including the latest user message. */
   messages: ChatMessage[];
+  /** Retrieved facts about this specific founder's own history on the platform (RAG, not
+   * fine-tuning) — grows richer the more they use BabySEA. Optional: empty for first-time use. */
+  personalizationNotes?: string[];
 }
 
 export interface ChatOutput {

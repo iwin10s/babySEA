@@ -1,15 +1,16 @@
 import { create } from "zustand";
 import { persist, createJSONStorage, type StateStorage } from "zustand/middleware";
-import type { BusinessFormat, PriceTier } from "@/lib/data/schema";
-import type { Priority, Sector } from "@/lib/scoring/types";
+import type { ServiceFormat, PricePositioning } from "@/lib/data/schema";
+import type { Priority, ProductCategory, Sector } from "@/lib/scoring/types";
 
 export interface WizardState {
   sector: Sector | null;
   home_market: string;
   monthly_revenue_sgd: number | null;
   capital_available_sgd: number | null;
-  format: BusinessFormat | null;
-  price_tier: PriceTier | null;
+  service_format: ServiceFormat | null;
+  product_category: ProductCategory | null;
+  price_positioning: PricePositioning | null;
   priority: Priority | null;
 }
 
@@ -33,8 +34,9 @@ const initialState: WizardState = {
   home_market: "Malaysia",
   monthly_revenue_sgd: null,
   capital_available_sgd: null,
-  format: null,
-  price_tier: null,
+  service_format: null,
+  product_category: null,
+  price_positioning: null,
   priority: null,
 };
 
@@ -46,7 +48,7 @@ export const useProfileStore = create<ProfileStore>()(
       reset: () => set(initialState),
     }),
     {
-      name: "babysea-profile",
+      name: "babysea-profile-v2",
       storage: createJSONStorage(() => getBrowserSessionStorage()),
     },
   ),

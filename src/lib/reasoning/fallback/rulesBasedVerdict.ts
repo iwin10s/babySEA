@@ -1,4 +1,12 @@
 import type { VerdictInput, VerdictOutput } from "../types";
+import type { ServiceFormat } from "@/lib/data/schema";
+
+const SERVICE_FORMAT_LABELS: Record<ServiceFormat, string> = {
+  standalone_store: "standalone store",
+  spa_treatment_counter: "spa/treatment counter",
+  franchise_kiosk: "franchise kiosk",
+  ecommerce_pickup: "e-commerce + pickup",
+};
 
 function labelForScore(score: number): string {
   if (score >= 85) return "Strong Fit";
@@ -21,14 +29,11 @@ export function rulesBasedVerdict(input: VerdictInput): VerdictOutput {
   const why_capped: string[] = [];
   const what_would_improve: string[] = [];
 
+  const formatLabel = SERVICE_FORMAT_LABELS[businessProfile.service_format];
   if (scoreBreakdown.format_fit >= 75) {
-    why_it_works.push(
-      `Your ${businessProfile.format === "cafe" ? "café" : "quick-service"} format aligns well with ${market.country}'s established consumption culture.`,
-    );
+    why_it_works.push(`Your ${formatLabel} format aligns well with ${market.country}'s established consumption culture.`);
   } else if (scoreBreakdown.format_fit < 55) {
-    why_capped.push(
-      `Your ${businessProfile.format === "cafe" ? "café" : "quick-service"} format is a weaker cultural fit for ${market.country} than other formats.`,
-    );
+    why_capped.push(`Your ${formatLabel} format is a weaker cultural fit for ${market.country} than other formats.`);
     what_would_improve.push(`Consider whether a different service format would resonate more strongly in ${market.country}.`);
   }
 
@@ -41,7 +46,7 @@ export function rulesBasedVerdict(input: VerdictInput): VerdictOutput {
 
   const priceTierLabel = market.scoring_inputs.price_tier_reference;
   if (scoreBreakdown.price_fit >= 80) {
-    why_it_works.push(`Your current price point is well matched to ${market.country}'s ${priceTierLabel}-tier F&B market.`);
+    why_it_works.push(`Your current price point is well matched to ${market.country}'s ${priceTierLabel}-tier beauty & personal care market.`);
   } else if (scoreBreakdown.price_fit < 60) {
     why_capped.push(`Your current price point is under-positioned for ${market.country}'s ${priceTierLabel} tier.`);
     what_would_improve.push(`Reposition pricing upward to better match ${market.country}'s ${priceTierLabel}-tier expectations.`);
